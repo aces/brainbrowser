@@ -370,21 +370,18 @@
       // Inverse of the voxel to world matrix.
       worldToVoxel: function(x, y, z) {
         var xfm = header.w2v;   // Get the world-to-voxel transform.
-        var result = {
-          vx: x * xfm[0][0] + y * xfm[0][1] + z * xfm[0][2] + xfm[0][3],
-          vy: x * xfm[1][0] + y * xfm[1][1] + z * xfm[1][2] + xfm[1][3],
-          vz: x * xfm[2][0] + y * xfm[2][1] + z * xfm[2][2] + xfm[2][3]
+        // The matrix rows produce X, Y, Z. Return indices in the same
+        // header order that voxelToWorld and getIntensityValue accept.
+        var voxel = {
+          xspace: x * xfm[0][0] + y * xfm[0][1] + z * xfm[0][2] + xfm[0][3],
+          yspace: x * xfm[1][0] + y * xfm[1][1] + z * xfm[1][2] + xfm[1][3],
+          zspace: x * xfm[2][0] + y * xfm[2][1] + z * xfm[2][2] + xfm[2][3]
         };
 
-        var ordered = {};
-        ordered[header.order[0]] = Math.round(result.vx);
-        ordered[header.order[1]] = Math.round(result.vy);
-        ordered[header.order[2]] = Math.round(result.vz);
-
         return {
-          i: ordered.xspace,
-          j: ordered.yspace,
-          k: ordered.zspace
+          i: Math.round(voxel[header.order[0]]),
+          j: Math.round(voxel[header.order[1]]),
+          k: Math.round(voxel[header.order[2]])
         };
       },
       getVoxelMin: function() {

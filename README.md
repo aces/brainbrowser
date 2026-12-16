@@ -1,6 +1,6 @@
 ![LOGO](https://brainbrowser.cbrain.mcgill.ca/img/bb-logo-white-mini-cropped.png)
 
-[![Build Status](https://travis-ci.org/aces/brainbrowser.svg?branch=master)](https://travis-ci.org/aces/brainbrowser)
+[![Build Status](https://travis-ci.org/aces/brainbrowser.svg)](https://travis-ci.org/aces/brainbrowser)
 
 
 BrainBrowser is a JavaScript library allowing for web-based, 2D and 3D visualization of neurological data. It consists of the **Surface Viewer**, a real-time 3D rendering tool for visualizing surface data, and the **Volume Viewer**, a slice-by-slice volumetric data analysis tool.
@@ -53,4 +53,4 @@ Full documentation of the Volume Viewer API can be found [here](https://brainbro
 Contributing
 ------------
 
-Please see the [Contribution Guidelines](https://github.com/aces/brainbrowser/blob/master/CONTRIBUTING.md).
+Please see the [Contribution Guidelines](CONTRIBUTING.md).

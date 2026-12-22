@@ -494,7 +494,7 @@
 
             if (viewer.synced){
               viewer.volumes.forEach(function(synced_volume) {
-                if (synced_volume !== volume) {
+                if (synced_volume !== volume && synced_volume.header.time) {
                   synced_volume.current_time = Math.max(0, Math.min(time, synced_volume.header.time.space_length - 1));
                 }
               });

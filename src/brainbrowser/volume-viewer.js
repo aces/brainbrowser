@@ -415,7 +415,12 @@
         var axis_name = panel.axis;
 
         var key = event.which;
-        var space_name, time;
+        var time;
+
+        function move(space, step) {
+          var next = volume.position[space.name] + step;
+          volume.position[space.name] = Math.max(0, Math.min(next, space.space_length - 1));
+        }
         
         var keys = {
           // CTRL
@@ -433,31 +438,19 @@
           },
           // Left
           37: function() {
-            space_name = panel.slice.width_space.name;
-            if (volume.position[space_name] > 0) {
-              volume.position[space_name]--;
-            }
+            move(panel.slice.width_space, -1);
           },
           // Up
           38: function() {
-            space_name = panel.slice.height_space.name;
-            if (volume.position[space_name] < panel.slice.height_space.space_length) {
-              volume.position[space_name]++;
-            }
+            move(panel.slice.height_space, 1);
           },
           // Right
           39: function() {
-            space_name = panel.slice.width_space.name;
-            if (volume.position[space_name] < panel.slice.width_space.space_length) {
-              volume.position[space_name]++;
-            }
+            move(panel.slice.width_space, 1);
           },
           // Down
           40: function() {
-            space_name = panel.slice.height_space.name;
-            if (volume.position[space_name] > 0) {
-              volume.position[space_name]--;
-            }
+            move(panel.slice.height_space, -1);
           }
         };
 
